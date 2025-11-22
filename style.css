@@ -1,0 +1,47 @@
+:root {
+    --segments: 60;
+    --radius: 150px;
+    --tube-radius: 8px;
+    --bg: black;
+    --fg: lime;
+  }
+  
+  body {
+    background: var(--bg);
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    perspective: 800px;
+  }
+  
+  .torus {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    animation: spin 15s linear infinite;
+  }
+  
+  .segment {
+    position: absolute;
+    width: calc(var(--radius) * 3.1415 / var(--segments));
+    height: var(--tube-radius);
+    background: var(--fg);
+    left: 0;
+    top: 0;
+    transform-origin: calc(var(--radius)) center;
+    transform:
+      rotateY(calc(var(--i) * (360deg / var(--segments))))
+      translateZ(var(--radius));
+  }
+  
+  @keyframes spin {
+    from {
+      transform: rotateY(0deg) rotateX(30deg);
+    }
+    to {
+      transform: rotateY(360deg) rotateX(30deg);
+    }
+  }
+  
